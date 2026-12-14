@@ -75,10 +75,12 @@ Identical to the Python CLI, including `--color auto|always|never` and the `NO_C
 
 | File | Lines | What |
 | --- | --- | --- |
-| `src/main.rs` | ~200 | arg parsing, orchestration, exit codes |
-| `src/git.rs` | ~300 | `git` plumbing, diff parser, blame porcelain parser |
-| `src/report.rs` | ~390 | risk heuristics, table rendering, JSON writer |
-| `src/color.rs` | ~60 | ANSI escapes |
+| `src/main.rs` | 223 | arg parsing, orchestration, exit codes |
+| `src/git.rs` | 355 | `git` plumbing, diff parser, blame porcelain parser (+ unit tests) |
+| `src/report.rs` | 457 | risk heuristics, table rendering, JSON writer (+ unit tests) |
+| `src/color.rs` | 51 | ANSI escapes |
+
+1,086 lines of implementation, 222 lines of end-to-end tests.
 
 ## Tests
 
