@@ -52,11 +52,75 @@ The whole point of the original is that you can read the entire thing before you
 
 ## Install
 
+Pick the artifact for the machine that will run it — there is no interpreter to
+install on any of them.
+
+| Platform | Artifact | Target | Size |
+| --- | --- | --- | --- |
+| Linux x86_64 | `whodunnit-linux-x86_64` | `x86_64-unknown-linux-musl`, static | 493 KB |
+| Linux ARM64 | `whodunnit-linux-aarch64` | `aarch64-unknown-linux-musl`, static | 437 KB |
+| Windows x86_64 | `whodunnit-windows-x86_64.exe` | `x86_64-pc-windows-gnu`, UCRT | 421 KB |
+| macOS Intel / Apple Silicon | built on a macOS runner | `*-apple-darwin` | ~450 KB |
+
 ```console
-cargo install --path .
-# or, from a release tarball
+# Linux / macOS
 install -m755 whodunnit-linux-x86_64 ~/.local/bin/whodunnit
 ```
+
+```powershell
+# Windows — no installer, one exe on PATH
+move whodunnit-windows-x86_64.exe "$env:LOCALAPPDATA\Microsoft\WindowsApps\whodunnit.exe"
+```
+
+From source, if you have a toolchain:
+
+```console
+cargo install --path .
+```
+
+### About the Windows exe
+
+It is a real `PE32+` console application that imports **only** Windows system
+DLLs — `kernel32`, `ntdll` and the UCRT (`api-ms-win-crt-*`). No `mingw32.dll`,
+no `libgcc_s_seh-1.dll`, no Visual C++ redistributable to go hunting for.
+
+It also turns on `ENABLE_VIRTUAL_TERMINAL_PROCESSING` via `SetConsoleMode`
+before printing anything with colour, because Rust's std never does. Without
+that call the legacy Windows 10 console prints raw `←[31m` bytes instead of red
+text. Windows Terminal hides the bug; `cmd.exe` does not.
+
+### About macOS
+
+You cannot cross-compile to darwin from Linux without the Apple SDK, and
+building against a scraped SDK is a licensing problem rather than a technical
+one. So macOS artifacts come from a `macos-latest` runner in CI — the same
+reason Go projects refuse to cross-compile darwin binaries themselves.
+
+### Building all three from one Linux box
+
+`scripts/build-all.sh` reproduces the shipped artifacts with an
+[llvm-mingw](https://github.com/mstorsjo/llvm-mingw) toolchain:
+
+```console
+export LLVM_MINGW=/opt/llvm-mingw
+./scripts/build-all.sh
+```
+
+The script exists mostly to document two non-obvious traps: rustc's
+`windows-gnu` spec asks for `-lgcc` / `-lgcc_eh` while llvm-mingw ships
+compiler-rt instead, and musl targets link through `cc` by default, which
+cannot emit ARM64.
+
+### What was actually executed
+
+A binary you have not run is a claim, not a fact, so:
+
+| Artifact | Built | Executed |
+| --- | --- | --- |
+| Linux x86_64 | yes | yes — output diffed byte-for-byte against the Python version |
+| Windows x86_64 | yes | no Windows host here — PE headers and imports verified; the CI `windows-latest` job runs the whole test suite natively |
+| Linux ARM64 | yes | no aarch64 host and no qemu here — static linkage verified, same source as the passing build |
+| macOS | no | no — needs a Mac or a macOS CI runner |
 
 ## Usage
 
