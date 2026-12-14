@@ -1,0 +1,20 @@
+[package]
+name = "whodunnit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Before you rewrite a line, find out who wrote it and why."
+license = "MIT"
+repository = "https://github.com/yourname/whodunnit"
+keywords = ["git", "blame", "code-review", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+# No dependencies on purpose. A single static binary, no supply chain.
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
