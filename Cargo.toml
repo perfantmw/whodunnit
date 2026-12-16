@@ -5,7 +5,8 @@ edition = "2021"
 rust-version = "1.70"
 description = "Before you rewrite a line, find out who wrote it and why."
 license = "MIT"
-repository = "https://github.com/yourname/whodunnit"
+repository = "https://github.com/perfantmw/whodunnit"
+homepage = "https://4mgvbdk4v23wz.doubao.link/app/app_17kzc7651az"
 keywords = ["git", "blame", "code-review", "cli"]
 categories = ["command-line-utilities", "development-tools"]
 

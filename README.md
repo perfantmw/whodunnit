@@ -1,8 +1,10 @@
-# whodunnit (Rust)
+# whodunnit
 
 **Before you rewrite a line, find out who wrote it — and why.**
 
-This is the Rust port of [whodunnit](../whodunnit). Same CLI, same output, one static binary.
+[**Website**](https://4mgvbdk4v23wz.doubao.link/app/app_17kzc7651az) · [**Releases**](https://github.com/perfantmw/whodunnit/releases) · [**Issues**](https://github.com/perfantmw/whodunnit/issues)
+
+Rust implementation of the original Python tool. Same CLI, byte-for-byte identical output, one static binary.
 
 ```console
 $ whodunnit
